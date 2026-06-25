@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>College Event Hub 2026 | Admin Panel Only</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js'></script>
+</head>
+<body>
+
+<!-- BACKGROUND CAROUSEL -->
+<div class="bg-carousel">
+  <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1800');"></div>
+  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1800');"></div>
+  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1800');"></div>
+  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1800');"></div>
+  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1800');"></div>
+</div>
+<div class="dynamic-overlay"></div>
+
+<!-- THEME TOGGLE & MENU -->
+<button class="theme-toggle" id="themeToggle">🌙</button>
+<div class="menu" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <a onclick="show('home')">🏠 Home</a>
+  <a onclick="show('about')">ℹ️ About</a>
+  <a onclick="show('announcement')">📢 Announcements</a>
+  <a onclick="show('register')">📝 Register</a>
+  <a onclick="show('dashboard')">📊 Dashboard</a>
+  <a onclick="show('feedback')">💬 Feedback</a>
+  <a onclick="show('admin')">🔒 Admin Panel</a>
+  <a onclick="show('help')">❓ Help</a>
+</div>
+
+<!-- COOKIE TOAST -->
+<div class="cookie-toast" id="cookieToast">
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;"><span>🍪</span><strong>We value your privacy</strong></div>
+  <div style="font-size:0.85rem;">We use cookies to enhance your experience. By clicking "Accept All", you consent to our use of cookies.</div>
+  <div class="toast-actions">
+    <button class="toast-btn reject" id="rejectBtn">Reject All</button>
+    <button class="toast-btn customize" id="customizeBtn">Customize</button>
+    <button class="toast-btn accept" id="acceptBtn">Accept All</button>
+  </div>
+</div>
+
+<!-- ========== SECTIONS ========== -->
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="overlay">
+      <h1>🎓 College Event System 2026</h1>
+      <p>India's Biggest Inter-College Cultural & Tech Fest | 5000+ Students | ₹2 Lakhs+ Prizes</p>
+      <div class="location-description">
+        🌿 <span>Set within the vibrant 250-acre verdant campus</span>, surrounded by lush gardens and modern architecture, College Event Hub 2026 transforms our institution into a dazzling festival ground. Just two hours from the city center, this state-of-the-art venue brings together 5000+ students for an unforgettable celebration.
+      </div>
+      <button class="cta-btn" onclick="show('register')">🚀 Register Now</button>
+      <div class="countdown-wrapper">
+        <div class="countdown-timer" id="countdownTimer">
+          <div class="timer-box"><span id="days">00</span><span>Days</span></div>
+          <div class="timer-box"><span id="hours">00</span><span>Hours</span></div>
+          <div class="timer-box"><span id="minutes">00</span><span>Mins</span></div>
+          <div class="timer-box"><span id="seconds">00</span><span>Secs</span></div>
+        </div>
+        <div style="margin-top:12px;">⏰ Countdown to: 26th May 2026, 4:00 PM</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row-home">
+    <div class="stat-badge-home"><span id="statParticipants">0</span> Active Participants</div>
+    <div class="stat-badge-home"><span id="totalEvents">7</span> Mega Events</div>
+    <div class="stat-badge-home"><span>15+</span> Departments</div>
+  </div>
+  <div style="padding:20px">
+    <h2 style="font-size:2rem; margin-bottom:20px;">📌 Event Lineup 2026</h2>
+    <div class="event-info-grid" id="eventInfoGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about"><h1>ℹ️ About</h1><div class="card"><h3>🎯 Annual Fest 2026</h3><p>25-28 June 2026 | 7+ Events | ₹2 Lakhs Prizes | All Departments Welcome</p><p style="margin-top:10px;">✨ Celebrity performances, tech workshops, networking opportunities!</p></div></section>
+
+<!-- ANNOUNCEMENT -->
+<section id="announcement"><h1>📢 Announcements</h1><div class="card"><h3>🎉 Registration Open for 2026</h3><p>Last Date: 24th June 2026 | Roll Number & Phone Number required</p><p>🏅 Early bird registrations get exclusive merchandise!</p></div></section>
+
+<!-- REGISTER -->
+<section id="register">
+  <h2>📝 Event Registration 2026</h2>
+  <div class="card" style="max-width:750px; margin:0 auto;">
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email ID" required>
+      <input type="text" id="rollNo" placeholder="Roll Number (e.g., 2024CS101)" required>
+      <input type="tel" id="phone" placeholder="Phone Number (10 digits)" required>
+      <select id="department" required>
+        <option value="">Select Department</option>
+        <option>CSE (Computer Science)</option><option>IT (Information Technology)</option><option>ECE (Electronics & Communication)</option>
+        <option>EEE (Electrical & Electronics)</option><option>Mechanical Engineering</option><option>Civil Engineering</option>
+        <option>Chemical Engineering</option><option>Biotechnology</option><option>AI & Data Science</option>
+        <option>Computer Applications (BCA/MCA)</option><option>Business Administration (BBA/MBA)</option><option>Commerce (B.Com/M.Com)</option>
+        <option>Economics</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>English Literature</option>
+        <option>Journalism & Mass Communication</option><option>Law (LL.B/LL.M)</option><option>Pharmacy</option><option>Architecture</option>
+        <option>Design (Fashion/Interior)</option><option>Hotel Management</option><option>Agriculture</option><option>Other</option>
+      </select>
+      <select id="semester" required>
+        <option value="">Select Semester / Year</option>
+        <option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option>
+        <option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option>
+        <option>Master's 1st Year</option><option>Master's 2nd Year</option><option>Master's 3rd Year (if applicable)</option>
+        <option>PhD 1st Year</option><option>PhD 2nd Year</option><option>PhD 3rd Year</option>
+        <option>Diploma 1st Year</option><option>Diploma 2nd Year</option><option>Diploma 3rd Year</option><option>PG Diploma</option>
+      </select>
+      <select id="eventSelect" required>
+        <option value="">Choose Event</option>
+      </select>
+      <button type="submit">Register Now ✅</button>
+    </form>
+    <p id="successMsg" style="display:none; margin-top:15px; background:#00cc66; padding:12px; border-radius:40px; color:white;">🎉 Registration Successful for 2026! Data saved.</p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <h2>📊 Dashboard 2026</h2>
+  <div class="notification-panel"><h3>🔔 Notifications</h3><div id="notificationList"></div></div>
+  <div class="stats-row-home" style="margin:20px auto; gap:20px;">
+    <div class="stat-badge-home">👥 Total: <span id="totalUsers">0</span></div>
+    <div class="stat-badge-home">✅ Registrations: <span id="totalRegs">0</span></div>
+  </div>
+  <div class="card"><h3>⏰ Upcoming Events 2026</h3><div id="upcomingEventsList" class="upcoming-grid">Loading...</div></div>
+  <div class="card"><h3>📅 Calendar 2026</h3><div class="calendar-wrapper"><div id="eventCalendar"></div></div></div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>💬 Share Your Feedback</h2>
+  <div class="card" style="max-width: 800px;">
+    <form id="feedbackForm">
+      <input type="text" id="fbName" placeholder="Your Name" required>
+      <input type="email" id="fbEmail" placeholder="Your Email (optional)">
+      <div class="rating-select" id="ratingStars">
+        <span class="rating-star" data-rating="1">★</span>
+        <span class="rating-star" data-rating="2">★</span>
+        <span class="rating-star" data-rating="3">★</span>
+        <span class="rating-star" data-rating="4">★</span>
+        <span class="rating-star" data-rating="5">★</span>
+      </div>
+      <input type="hidden" id="fbRating" value="5">
+      <textarea id="fbMessage" rows="4" placeholder="Your feedback about the event experience, suggestions, or anything else..." required style="border-radius: 24px; width:100%; padding: 12px;"></textarea>
+      <button type="submit" style="background: #8b5cf6;">Submit Feedback 💬</button>
+    </form>
+    <div id="feedbackListContainer" style="margin-top: 30px;">
+      <h3>✨ What others say</h3>
+      <div id="feedbackList" class="feedback-list">Loading feedback...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PANEL - Updated with Event Management -->
+<section id="admin">
+  <h2>🔒 Admin Panel</h2>
+  <div class="card admin-login-card" id="adminLoginCard">
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+    <button id="adminLoginBtn">Login</button>
+  </div>
+  <div id="adminDataCard" class="card" style="display: none;">
+    <!-- Event Management Section -->
+    <h3>📌 Manage Events</h3>
+    <div style="margin: 20px 0; padding: 20px; background: var(--stat-bg); border-radius: 24px;">
+      <h4>Add New Event</h4>
+      <form id="addEventForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <input type="text" id="eventTitle" placeholder="Event Title" required>
+        <input type="datetime-local" id="eventStart" required>
+        <input type="text" id="eventLocation" placeholder="Location" required>
+        <input type="text" id="eventDesc" placeholder="Short Description" required>
+        <textarea id="eventFullDesc" placeholder="Full Description" rows="2" style="grid-column: span 2; border-radius: 24px; padding: 12px;"></textarea>
+        <input type="text" id="eventPrize" placeholder="Prize (e.g., ₹15,000 + Trophy)" required>
+        <input type="url" id="eventImg" placeholder="Image URL (optional)">
+        <button type="submit" style="grid-column: span 2; background: #00cc66;">➕ Add Event</button>
+      </form>
+    </div>
+    
+    <div style="margin: 20px 0; padding: 20px; background: var(--stat-bg); border-radius: 24px;">
+      <h4>Current Events</h4>
+      <div id="adminEventList" style="display: flex; flex-direction: column; gap: 10px; max-height: 300px; overflow-y: auto;"></div>
+    </div>
+
+    <hr style="margin: 30px 0; border-color: rgba(255,255,255,0.1);">
+    
+    <h3>📋 All Registered Students</h3>
+    <div class="admin-table-wrapper">
+      <table style="width:100%;">
+        <thead><tr><th>Name</th><th>Roll No</th><th>Phone</th><th>Email</th><th>Department</th><th>Semester</th><th>Event</th><th>Registration Date</th></tr></thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+    </div>
+    <button id="adminLogoutBtn" class="admin-logout-btn">Logout</button>
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="help"><h2>❓ Help & Support</h2><div class="card"><h3>📞 24/7 Customer Support</h3><p>📧 eventsupport@collegefest.edu | 📞 +91 98765 43210</p><p>🕒 Mon-Sat: 9AM - 8PM</p><p>📍 Student Activity Center, Main Building, University Road</p></div></section>
+
+<!-- CHAT -->
+<div class="chat-btn" id="chatBtn">💬</div>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">🎓 Fest Assistant 2026 <span id="closeChat" style="cursor:pointer;">✕</span></div>
+  <div class="chat-messages" id="chatMessages"><div class="message bot"><div class="message-bubble">👋 Admin panel is available for authorized personnel only. Student data is hidden from public dashboard.</div></div></div>
+  <div class="quick-replies"><div class="quick-btn" data-msg="upcoming events">📅 Events</div><div class="quick-btn" data-msg="how to register">📝 Register</div><div class="quick-btn" data-msg="prizes">🏆 Prizes</div></div>
+  <div class="chat-input-area"><input id="chatInput" placeholder="Ask me..."><button id="sendChat">Send</button></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
